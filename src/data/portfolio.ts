@@ -17,6 +17,8 @@ export const PORTFOLIO_PROFILE = {
   location: "Indore, MP, India",
   bio: "Computer Science graduate with hands-on experience in Python backend and full-stack development using REST APIs, relational databases, and applied AI. Experienced with asynchronous processing, OAuth authentication, document-to-video generation, and machine learning.",
   email: "devnickverma@gmail.com",
+  gmailComposeUrl:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=devnickverma@gmail.com&su=Software%20Engineering%20Opportunity",
   github: "https://github.com/devnickverma",
   linkedin: "https://linkedin.com/in/devnickverma",
 };

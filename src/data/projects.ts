@@ -3,6 +3,12 @@ export interface ProjectRepoLink {
   url: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  title: string;
+  caption?: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -18,6 +24,7 @@ export interface ProjectItem {
   }[];
   outcomes: string[];
   repoLinks: ProjectRepoLink[];
+  screenshots?: ProjectScreenshot[];
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -128,6 +135,33 @@ export const PROJECTS: ProjectItem[] = [
         url: "https://github.com/devnickverma/NagarMitram__Dashboard",
       },
     ],
+    screenshots: [
+      {
+        src: "/projects/nagarmitram/admin-dashboard.jpg",
+        title: "Admin Management Dashboard",
+        caption: "Next.js management dashboard for civic issue triage and status updates",
+      },
+      {
+        src: "/projects/nagarmitram/user-app-1.jpg",
+        title: "User Mobile App — Screen 1",
+        caption: "React Native citizen interface for reporting civic issues",
+      },
+      {
+        src: "/projects/nagarmitram/user-app-2.jpg",
+        title: "User Mobile App — Screen 2",
+        caption: "Issue detail view and status tracking workflow",
+      },
+      {
+        src: "/projects/nagarmitram/user-app-3.jpg",
+        title: "User Mobile App — Screen 3",
+        caption: "Community voting and evidence-backed issue feed",
+      },
+      {
+        src: "/projects/nagarmitram/user-app-4.jpg",
+        title: "User Mobile App — Screen 4",
+        caption: "Real-time updates and citizen activity tracking",
+      },
+    ],
   },
   {
     slug: "house-price-prediction",
@@ -163,6 +197,28 @@ export const PROJECTS: ProjectItem[] = [
       {
         label: "GitHub Repo",
         url: "https://github.com/devnickverma/House-Price-Prediction",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/projects/house-price-prediction/actual-vs-predicted.png",
+        title: "Actual vs. Predicted Prices",
+        caption: "Linear regression evaluation comparing actual vs. predicted housing prices",
+      },
+      {
+        src: "/projects/house-price-prediction/area-vs-price.png",
+        title: "Area vs. Price Scatter Plot",
+        caption: "Exploratory analysis of property area against housing price",
+      },
+      {
+        src: "/projects/house-price-prediction/correlation-heatmap.png",
+        title: "Feature Correlation Heatmap",
+        caption: "Correlation matrix across numerical housing features",
+      },
+      {
+        src: "/projects/house-price-prediction/price-distribution.png",
+        title: "Price Distribution",
+        caption: "Distribution of target property prices across the dataset",
       },
     ],
   },

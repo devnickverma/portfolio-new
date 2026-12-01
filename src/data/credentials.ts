@@ -295,9 +295,7 @@ export const ALL_CREDENTIALS: CredentialItem[] = [
       { label: "Issuer", value: "McKinsey & Company" },
       { label: "Completed", value: "July 2025" },
     ],
-    // Replace "#" with your Credly verification URL when ready
-    externalUrl: "#",
-    externalUrlLabel: "Verify on Credly",
+    // Paste official Credly verification URL here
   },
   {
     slug: "nvidia-anomaly-detection",
@@ -324,9 +322,7 @@ export const ALL_CREDENTIALS: CredentialItem[] = [
       { label: "Issuer", value: "NVIDIA" },
       { label: "Completed", value: "April 2025" },
     ],
-    // Replace "#" with your NVIDIA certificate URL when ready
-    externalUrl: "#",
-    externalUrlLabel: "Verify NVIDIA Certificate",
+    // Paste official NVIDIA verification URL here
   },
 ];
 

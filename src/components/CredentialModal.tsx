@@ -69,10 +69,10 @@ export function CredentialModal({
           role="dialog"
           aria-modal="true"
           aria-label={activeItem.title}
-          className="fixed inset-0 z-[100] flex flex-col bg-[#0F172A]/85 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex flex-col bg-black/92 backdrop-blur-sm"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0F172A]/80 px-5 py-3.5 text-white">
-            <div className="min-w-0">
+          <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-black/90 px-4 py-3 text-white sm:px-5">
+            <div className="min-w-0 flex-1">
               <h3 className="truncate text-sm font-semibold">{activeItem.title}</h3>
               <p className="truncate text-xs text-slate-300">{activeItem.caption}</p>
             </div>
@@ -82,15 +82,15 @@ export function CredentialModal({
               onClick={onClose}
               aria-label="Close modal"
               title="Close (Esc)"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20"
             >
-              <X className="h-4 w-4" />
+              <X className="h-5 w-5" />
             </button>
           </div>
 
           <div
             onClick={onClose}
-            className="relative flex flex-1 items-center justify-center overflow-auto p-6"
+            className="relative flex flex-1 items-center justify-center overflow-auto p-3 sm:p-6"
           >
             {items.length > 1 && (
               <button
@@ -101,7 +101,7 @@ export function CredentialModal({
                   setZoomed(false);
                 }}
                 aria-label="Previous image"
-                className="fixed left-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0F172A]/80 text-white transition-colors hover:border-[#2563EB] hover:bg-[#2563EB]"
+                className="fixed left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0F172A]/85 text-white transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] sm:inline-flex"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -122,8 +122,8 @@ export function CredentialModal({
               <img
                 src={activeItem.src}
                 alt={activeItem.caption}
-                style={{ transform: zoomed ? "scale(1.4)" : "scale(1)" }}
-                className={`max-h-[calc(100vh-130px)] max-w-[min(92vw,1100px)] rounded-lg bg-white shadow-2xl transition-transform duration-200 ${
+                style={{ transform: zoomed ? "scale(1.35)" : "scale(1)" }}
+                className={`max-h-[80dvh] max-w-[94vw] rounded-lg bg-white object-contain shadow-2xl transition-transform duration-200 ${
                   zoomed ? "cursor-zoom-out" : "cursor-zoom-in"
                 }`}
               />
@@ -138,12 +138,44 @@ export function CredentialModal({
                   setZoomed(false);
                 }}
                 aria-label="Next image"
-                className="fixed right-4 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0F172A]/80 text-white transition-colors hover:border-[#2563EB] hover:bg-[#2563EB]"
+                className="fixed right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0F172A]/85 text-white transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] sm:inline-flex"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             )}
           </div>
+
+          {items.length > 1 && (
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#0F172A]/90 px-4 py-3 text-white sm:hidden">
+              <button
+                type="button"
+                onClick={() => {
+                  setIndex((i) => (i - 1 + items.length) % items.length);
+                  setZoomed(false);
+                }}
+                aria-label="Previous image"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 text-sm font-semibold text-white active:bg-white/20"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                <span>Previous</span>
+              </button>
+              <span className="shrink-0 font-mono text-xs text-slate-300">
+                {index + 1} / {items.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setIndex((i) => (i + 1) % items.length);
+                  setZoomed(false);
+                }}
+                aria-label="Next image"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 text-sm font-semibold text-white active:bg-white/20"
+              >
+                <span>Next</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>
