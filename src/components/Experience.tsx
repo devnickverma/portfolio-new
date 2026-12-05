@@ -15,10 +15,10 @@ export function Experience({ showHeader = true }: ExperienceProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.35 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
             className="mb-7"
           >
             <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
@@ -76,8 +76,8 @@ export function Experience({ showHeader = true }: ExperienceProps) {
                     <motion.div
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
-                      viewport={{ once: true, margin: "-20px" }}
-                      transition={{ duration: 0.4, ease: "easeOut" }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.45, ease: "easeOut" }}
                       className="-mb-6 w-[2px] flex-1 bg-gradient-to-b from-[#2563EB] to-[#93C5FD] dark:from-[#3B82F6] dark:to-[#1D4ED8]"
                     />
                   )}
@@ -85,7 +85,7 @@ export function Experience({ showHeader = true }: ExperienceProps) {
 
                 {/* Timeline Card */}
                 <SpotlightCard
-                  delay={idx * 0.08}
+                  delay={idx * 0.06}
                   hoverLift={-2}
                   className="min-w-0 flex-1 p-5 sm:p-6"
                 >
@@ -116,10 +116,10 @@ export function Experience({ showHeader = true }: ExperienceProps) {
 
         {/* Compact Education Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.35, delay: 0.12 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, delay: 0.06, ease: "easeOut" }}
           className="mt-7 flex flex-col items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-[#0A0A0A] sm:flex-row sm:items-center sm:justify-between sm:px-6"
         >
           <div className="flex min-w-0 items-start gap-3.5">

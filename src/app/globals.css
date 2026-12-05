@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --loader-ink: #000000;
+}
+
+html.dark {
+  --loader-ink: #ffffff;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -11,31 +19,43 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes cyberSheen {
-  0% {
-    background-position: -150% 0;
-  }
-  100% {
-    background-position: 150% 0;
-  }
+html:not([data-preloader-done="true"]),
+html:not([data-preloader-done="true"]) body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overscroll-behavior: none !important;
+  touch-action: none !important;
 }
 
-.cyber-cursive-glow {
-  text-shadow: 0 0 14px rgba(0, 255, 102, 0.55), 0 0 32px rgba(34, 197, 94, 0.35);
+html[data-preloader-done="true"] #site-preloader {
+  display: none !important;
 }
 
-.cyber-shimmer {
-  background: linear-gradient(
-    110deg,
-    #22c55e 25%,
-    #00ff66 45%,
-    #d1fae5 50%,
-    #00ff66 55%,
-    #22c55e 75%
-  );
-  background-size: 250% 100%;
+.loader {
+  width: fit-content;
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  font-family: system-ui, sans-serif;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0000;
+  -webkit-text-stroke: 1.5px var(--loader-ink, #000);
+  background:
+    radial-gradient(1.13em at 50% 1.6em, var(--loader-ink, #000) 99%, #0000 101%) calc(50% - 1.6em) 0/3.2em 100% text,
+    radial-gradient(1.13em at 50% -0.8em, var(--loader-ink, #000) 99%, #0000 101%) 50% .8em/3.2em 100% repeat-x text;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  animation: cyberSheen 1.6s ease-in-out infinite;
+  animation: l9 1.3s linear infinite;
+}
+
+.loader:before {
+  content: "Loading";
+}
+
+@keyframes l9 {
+  to {
+    background-position: calc(50% + 1.6em) 0, calc(50% + 3.2em) .8em;
+  }
 }

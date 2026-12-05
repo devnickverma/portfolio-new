@@ -23,10 +23,10 @@ export function ProjectsGrid({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {showHeader && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.35 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
             className="mb-6 flex flex-wrap items-end justify-between gap-4"
           >
             <div>
@@ -54,7 +54,7 @@ export function ProjectsGrid({
           {PROJECTS.map((project, idx) => (
             <SpotlightCard
               key={project.slug}
-              delay={idx * 0.05}
+              delay={idx * 0.06}
               hoverLift={-4}
               onClick={() => router.push(`/projects/${project.slug}`)}
               onKeyDown={(e) => {

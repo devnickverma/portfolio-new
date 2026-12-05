@@ -40,10 +40,10 @@ export function SpotlightCard({
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.3, delay }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.45, delay, ease: "easeOut" }}
       whileHover={{ y: hoverLift }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}

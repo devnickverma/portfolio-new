@@ -1,115 +1,112 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
-const STATUS_MESSAGES = [
-  "INITIALIZING SYSTEM...",
-  "LOADING PYTHON BACKEND & AI MODULES...",
-  "READY // NIKHIL VERMA",
-];
-
-const SESSION_KEY = "nikhil_preloader_seen";
+const BLOCKED_KEYS = new Set([
+  "ArrowDown",
+  "ArrowUp",
+  "PageDown",
+  "PageUp",
+  "Home",
+  "End",
+  " ",
+  "Spacebar",
+]);
 
 export function Preloader() {
-  const [visible, setVisible] = useState(false);
-  const [stepIdx, setStepIdx] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [percent, setPercent] = useState(0);
+  const [fading, setFading] = useState(false);
+  const [removed, setRemoved] = useState(false);
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") {
-        return;
-      }
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // If sessionStorage is unavailable, still run once on mount
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+
+    function preventWheelOrTouch(e: Event) {
+      e.preventDefault();
     }
 
-    setVisible(true);
+    function preventScrollKeys(e: KeyboardEvent) {
+      if (BLOCKED_KEYS.has(e.key)) {
+        e.preventDefault();
+      }
+    }
 
-    const t1 = setTimeout(() => setStepIdx(1), 500);
-    const t2 = setTimeout(() => setStepIdx(2), 1150);
-    const p1 = setTimeout(() => setProgress(45), 120);
-    const p2 = setTimeout(() => setProgress(82), 650);
-    const p3 = setTimeout(() => setProgress(100), 1250);
-    const done = setTimeout(() => setVisible(false), 1800);
+    window.addEventListener("wheel", preventWheelOrTouch, { passive: false });
+    window.addEventListener("touchmove", preventWheelOrTouch, { passive: false });
+    window.addEventListener("keydown", preventScrollKeys);
+
+    let rafId = 0;
+    let holdTimer: ReturnType<typeof setTimeout> | undefined;
+    let removeTimer: ReturnType<typeof setTimeout> | undefined;
+    const duration = 1000;
+    const start = performance.now();
+
+    function cleanupListeners() {
+      window.removeEventListener("wheel", preventWheelOrTouch);
+      window.removeEventListener("touchmove", preventWheelOrTouch);
+      window.removeEventListener("keydown", preventScrollKeys);
+    }
+
+    function tick(now: number) {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setPercent(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setPercent(100);
+        holdTimer = setTimeout(() => {
+          window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant" as ScrollBehavior,
+          });
+          cleanupListeners();
+          setFading(true);
+          removeTimer = setTimeout(() => {
+            document.documentElement.setAttribute("data-preloader-done", "true");
+            setRemoved(true);
+          }, 250);
+        }, 120);
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
 
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(p1);
-      clearTimeout(p2);
-      clearTimeout(p3);
-      clearTimeout(done);
+      cancelAnimationFrame(rafId);
+      if (holdTimer) clearTimeout(holdTimer);
+      if (removeTimer) clearTimeout(removeTimer);
+      cleanupListeners();
     };
   }, []);
 
+  if (removed) {
+    return null;
+  }
+
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.4, ease: "easeInOut" }}
-          aria-hidden="true"
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black px-6"
-        >
-          {/* Top-Left Corner Neon-Green Lines */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="absolute left-6 top-6 h-[2px] w-24 origin-left bg-[#00FF66] shadow-[0_0_12px_#00FF66] sm:left-10 sm:top-10 sm:w-40"
-          />
-          <motion.div
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="absolute left-6 top-6 h-24 w-[2px] origin-top bg-[#00FF66] shadow-[0_0_12px_#00FF66] sm:left-10 sm:top-10 sm:h-40"
-          />
+    <div
+      id="site-preloader"
+      aria-hidden="true"
+      className={`fixed inset-0 z-[99999] flex h-dvh w-screen flex-col items-center justify-center overflow-hidden bg-white px-4 text-center transition-opacity duration-200 dark:bg-black ${
+        fading ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
+    >
+      <div className="loader" />
 
-          {/* Bottom-Right Corner Neon-Green Lines */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="absolute bottom-6 right-6 h-[2px] w-24 origin-right bg-[#00FF66] shadow-[0_0_12px_#00FF66] sm:bottom-10 sm:right-10 sm:w-40"
-          />
-          <motion.div
-            initial={{ scaleY: 0 }}
-            animate={{ scaleY: 1 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="absolute bottom-6 right-6 h-24 w-[2px] origin-bottom bg-[#00FF66] shadow-[0_0_12px_#00FF66] sm:bottom-10 sm:right-10 sm:h-40"
-          />
+      <p className="mt-4 font-mono text-lg font-semibold tabular-nums tracking-widest text-[#0F172A] dark:text-white sm:text-2xl">
+        {percent}%
+      </p>
 
-          {/* Centerpiece: Cursive Neon-Green Name + Monospace Status */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="flex w-full max-w-md flex-col items-center text-center"
-          >
-            <div className="cyber-cursive-glow">
-              <span className="cyber-shimmer font-cursive text-5xl leading-tight sm:text-7xl">
-                Nikhil Verma
-              </span>
-            </div>
-
-            <p className="mt-4 min-h-[1.25rem] font-mono text-[11px] tracking-[0.18em] text-[#00FF66]/90 sm:text-xs">
-              {STATUS_MESSAGES[stepIdx]}
-            </p>
-
-            {/* Thin Neon-Green Progress Bar */}
-            <div className="mt-4 h-[2px] w-56 overflow-hidden rounded-full bg-neutral-900 sm:w-72">
-              <div
-                style={{ width: `${progress}%` }}
-                className="h-full bg-[#00FF66] shadow-[0_0_10px_#00FF66] transition-all duration-500 ease-out"
-              />
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <div className="mt-3 h-[2px] w-48 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800 sm:w-64">
+        <div
+          style={{ width: `${percent}%` }}
+          className="h-full bg-[#0F172A] transition-[width] duration-75 ease-out dark:bg-white"
+        />
+      </div>
+    </div>
   );
 }

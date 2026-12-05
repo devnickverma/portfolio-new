@@ -222,4 +222,65 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
   },
+  {
+    slug: "bioattend",
+    title: "BioAttend",
+    category: "AI-Powered Multi-Biometric Attendance System",
+    role: "Full-Stack & Applied AI Engineer",
+    summary:
+      "An AI-powered attendance management system combining facial recognition (dlib + SVM) and speaker voice recognition (Resemblyzer + Librosa) with a Streamlit portal, Flask landing page, and Supabase backend.",
+    overview:
+      "Built an intelligent attendance management platform that automates classroom attendance tracking using dual biometric verification (face and voice recognition). Architected as two modular services: a Streamlit web portal for teachers and students, and a Flask-based informational landing page configured for serverless deployment.",
+    stack: [
+      "Python",
+      "Streamlit",
+      "Flask",
+      "Supabase",
+      "dlib",
+      "face_recognition",
+      "Scikit-learn (SVM)",
+      "Resemblyzer",
+      "Librosa",
+      "bcrypt",
+    ],
+    highlights: [
+      "Face Recognition Pipeline: Implemented frontal face detection and 128-dimensional facial embedding generation via dlib and face_recognition, paired with a Scikit-learn SVM classifier trained on student embeddings for automated identification.",
+      "Voice Recognition Pipeline: Built an alternative speaker-identification pipeline using Librosa (16kHz audio preprocessing) and Resemblyzer voice embeddings matched via distance metrics with a configurable threshold (0.65).",
+      "Role-Based Teacher & Student Portals: Built subject creation with unique codes/sections, join-code auto-enrollment, photo training management, multi-biometric attendance marking, and real-time attendance analytics.",
+      "Database & Security: Designed normalized Supabase PostgreSQL tables (teachers, students, subjects, attendance_logs, student_subject_enrollment) storing biometric embedding vectors alongside bcrypt-hashed authentication and role-based access control.",
+    ],
+    architecture: [
+      {
+        label: "Dual-Service Web Layer",
+        detail:
+          "Modular Streamlit application serving interactive teacher/student portals paired with a Flask informational landing page configured for serverless deployment.",
+      },
+      {
+        label: "Facial Recognition Pipeline",
+        detail:
+          "Frontal face detection and 128-d embedding extraction via dlib and face_recognition, classified using a Scikit-learn SVM trained on enrolled student embeddings.",
+      },
+      {
+        label: "Speaker Voice Recognition",
+        detail:
+          "16kHz audio preprocessing in Librosa combined with Resemblyzer speaker embeddings matched against enrolled voiceprints using a configurable 0.65 distance threshold.",
+      },
+      {
+        label: "Supabase PostgreSQL & Auth",
+        detail:
+          "Normalized tables (teachers, students, subjects, attendance_logs, student_subject_enrollment) storing biometric vectors alongside bcrypt-hashed credentials and role-based access control.",
+      },
+    ],
+    outcomes: [
+      "Automated multi-biometric classroom attendance verification across both facial and voice modalities.",
+      "Streamlined onboarding with join-code auto-enrollment, subject management, and real-time attendance analytics.",
+    ],
+    repoLinks: [
+      {
+        label: "GitHub Repo",
+        url: "https://github.com/devnickverma/BioAttend",
+      },
+    ],
+    screenshots: [],
+  },
 ];

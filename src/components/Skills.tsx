@@ -19,10 +19,10 @@ export function Skills() {
     <section id="skills" className="scroll-mt-20 py-9">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.35 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className="mb-6 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end"
         >
           <div>
@@ -62,9 +62,9 @@ export function Skills() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {visibleCategories.map((category, idx) => (
-            <SpotlightCard key={category.title} delay={idx * 0.04} className="p-5">
+            <SpotlightCard key={category.title} delay={idx * 0.06} className="p-5">
               <div>
                 <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-neutral-400">
                   {category.title}

@@ -16,7 +16,8 @@ export interface CredentialItem {
     | "tcs-ion"
     | "google-cloud-study-jam"
     | "mckinsey-forward"
-    | "nvidia-anomaly-detection";
+    | "nvidia-anomaly-detection"
+    | "nvidia-fundamentals-of-deep-learning";
   section: CredentialSection;
   badge: string;
   badgeTone: "honor" | "hackathon" | "cert";
@@ -269,6 +270,8 @@ export const ALL_CREDENTIALS: CredentialItem[] = [
       },
       { label: "Duration", value: "September 5, 2023 – October 2, 2023" },
     ],
+    externalUrl: "https://me-qr.com/eHNwpI9X",
+    externalUrlLabel: "Verify Credential",
   },
   {
     slug: "mckinsey-forward",
@@ -295,7 +298,9 @@ export const ALL_CREDENTIALS: CredentialItem[] = [
       { label: "Issuer", value: "McKinsey & Company" },
       { label: "Completed", value: "July 2025" },
     ],
-    // Paste official Credly verification URL here
+    externalUrl:
+      "https://www.credly.com/badges/d129b1ad-c700-4344-bac3-3c6381eb9d0b/public_url",
+    externalUrlLabel: "Verify Credential",
   },
   {
     slug: "nvidia-anomaly-detection",
@@ -304,7 +309,7 @@ export const ALL_CREDENTIALS: CredentialItem[] = [
     badgeTone: "cert",
     title: "Applications of AI for Anomaly Detection",
     issuer: "NVIDIA",
-    date: "April 2025",
+    date: "April 9, 2025",
     shortSummary:
       "Completed NVIDIA Deep Learning Institute training on applying machine learning and deep learning to anomaly detection.",
     overview:
@@ -314,15 +319,60 @@ export const ALL_CREDENTIALS: CredentialItem[] = [
       "Explored reconstruction-based deep learning models and precision-recall trade-offs for outlier detection.",
     ],
     skills: ["Anomaly Detection", "Applied AI", "Machine Learning", "Python"],
+    credentialId: "cIqr8HWeTGWbznEn2aEFIA",
     previewSrc: "/previews/nvidia-anomaly-detection-preview.png",
     previewAlt: "NVIDIA Applications of AI for Anomaly Detection Certificate",
     lightboxTitle: "Applications of AI for Anomaly Detection",
-    lightboxCaption: "Applications of AI for Anomaly Detection — NVIDIA (Apr 2025)",
+    lightboxCaption: "Applications of AI for Anomaly Detection — NVIDIA (Apr 9, 2025)",
     verificationDetails: [
       { label: "Issuer", value: "NVIDIA" },
-      { label: "Completed", value: "April 2025" },
+      { label: "Date Awarded", value: "April 9, 2025" },
+      { label: "Credential ID", value: "cIqr8HWeTGWbznEn2aEFIA" },
     ],
-    // Paste official NVIDIA verification URL here
+    externalUrl:
+      "https://learn.nvidia.com/certificates?id=cIqr8HWeTGWbznEn2aEFIA",
+    externalUrlLabel: "Verify Credential",
+  },
+  {
+    slug: "nvidia-fundamentals-of-deep-learning",
+    section: "certifications",
+    badge: "Certification",
+    badgeTone: "cert",
+    title: "Fundamentals of Deep Learning",
+    issuer: "NVIDIA Deep Learning Institute (NVIDIA)",
+    date: "April 8, 2025",
+    shortSummary:
+      "Earned NVIDIA's Certificate of Competency in Fundamentals of Deep Learning through GPU-accelerated PyTorch and CNN labs.",
+    overview:
+      "Earned NVIDIA's Certificate of Competency in Fundamentals of Deep Learning by completing hands-on, GPU-accelerated training and skills-based coding assessments in modern deep learning workflows.",
+    highlights: [
+      "Trained and evaluated convolutional neural networks (CNNs) and sequential models using PyTorch on GPU-accelerated workflows.",
+      "Applied transfer learning, pre-trained models, and data augmentation to solve computer vision classification tasks.",
+      "Passed NVIDIA Deep Learning Institute's hands-on coding assessment (Credential ID: RvNV-FARSEmafmd7-n5xdA).",
+    ],
+    skills: [
+      "PyTorch",
+      "Convolutional Neural Networks (CNNs)",
+      "Transfer Learning",
+      "Data Augmentation",
+      "Computer Vision",
+      "Pre-trained & Sequential Models",
+    ],
+    credentialId: "RvNV-FARSEmafmd7-n5xdA",
+    previewSrc: "/previews/nvidia-fundamentals-of-deep-learning-preview.png",
+    previewAlt:
+      "NVIDIA Deep Learning Institute Fundamentals of Deep Learning Certificate issued to Nikhil Verma",
+    lightboxTitle: "Fundamentals of Deep Learning — NVIDIA DLI",
+    lightboxCaption:
+      "NVIDIA Deep Learning Institute Certificate of Competency (Credential ID: RvNV-FARSEmafmd7-n5xdA)",
+    verificationDetails: [
+      { label: "Issuer", value: "NVIDIA Deep Learning Institute (NVIDIA)" },
+      { label: "Date Awarded", value: "April 8, 2025" },
+      { label: "Credential ID", value: "RvNV-FARSEmafmd7-n5xdA" },
+    ],
+    externalUrl:
+      "https://learn.nvidia.com/certificates?id=RvNV-FARSEmafmd7-n5xdA",
+    externalUrlLabel: "Verify Credential",
   },
 ];
 
