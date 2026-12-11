@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowRight, ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { SpotlightCard } from "./SpotlightCard";
 
@@ -107,19 +107,30 @@ export function ProjectsGrid({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  {project.repoLinks.map((repo) => (
-                    <a
-                      key={repo.url}
-                      href={repo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] dark:border-neutral-700 dark:bg-[#111111] dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:text-white"
-                    >
-                      <Github className="h-3.5 w-3.5" />
-                      <span>{repo.label}</span>
-                    </a>
-                  ))}
+                  {project.repoLinks.map((repo) => {
+                    const isLive = repo.kind === "live";
+                    return (
+                      <a
+                        key={repo.url}
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={
+                          isLive
+                            ? "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB]"
+                            : "inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] dark:border-neutral-700 dark:bg-[#111111] dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:text-white"
+                        }
+                      >
+                        {isLive ? (
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        ) : (
+                          <Github className="h-3.5 w-3.5" />
+                        )}
+                        <span>{repo.label}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </SpotlightCard>

@@ -1,6 +1,7 @@
 export interface ProjectRepoLink {
   label: string;
   url: string;
+  kind?: "live" | "github";
 }
 
 export interface ProjectScreenshot {
@@ -28,6 +29,115 @@ export interface ProjectItem {
 }
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    slug: "bioattend",
+    title: "BioAttend",
+    category: "Multimodal AI Attendance Management System",
+    role: "Full-Stack & Applied AI Engineer",
+    summary:
+      "Deployed multimodal face and voice attendance platform built with Python, Streamlit, Flask, and Supabase—featuring a hard-gated dlib pipeline verified at 0 false positives across 86 non-enrolled crowd faces.",
+    overview:
+      "Built and deployed a multimodal face and voice attendance platform using Python, Streamlit, Flask, and Supabase (PostgreSQL JSONB) with role-based Teacher & Student portals and a CPU-optimized Resemblyzer voice encoder (~0.07s load time).",
+    stack: [
+      "Python",
+      "Streamlit",
+      "Flask",
+      "Supabase",
+      "dlib",
+      "Scikit-learn (SVM)",
+      "Resemblyzer",
+      "Librosa",
+      "Docker",
+      "GitHub Actions",
+      "Streamlit Cloud",
+    ],
+    highlights: [
+      "Crowd False-Positive Elimination: Re-engineered the dlib face pipeline with 68-point facial landmark alignment, adaptive upsampling, 32×32 px minimum face filtering, per-photo deduplication, and a hard-gated 0.46 Euclidean distance threshold (0.04 ambiguity margin) with calibrated Confidence %—verified at 0 false positives across 86 non-enrolled faces in crowded classroom tests.",
+      "Voice Authentication Pipeline: Implemented speaker identification using Librosa (16kHz resampling, silence splitting, short-clip guards) and Resemblyzer utterance embeddings matched via cosine similarity (0.65 threshold).",
+      "Edge-Case & Runtime Hardening: Added single-class SVM fallback (Euclidean distance when < 2 students are enrolled), enforced 8-bit RGB image normalization, guarded against silent/empty audio clips, and resolved zero-enrollment and Streamlit element-key edge cases.",
+      "Cloud, Docker & CI/CD: Deployed live on Streamlit Community Cloud with CPU-only PyTorch wheels, containerized with Docker (python:3.11-slim), and automated syntax CI checks + a 3-day Supabase keep-alive cron via GitHub Actions.",
+    ],
+    architecture: [
+      {
+        label: "Dual-Service Web Layer",
+        detail:
+          "Role-based Streamlit application for Teacher & Student portals paired with a Flask landing service, deployed on Streamlit Community Cloud with CPU-only PyTorch wheels.",
+      },
+      {
+        label: "Hard-Gated Face Recognition",
+        detail:
+          "68-point dlib landmark alignment, adaptive upsampling, 32×32 px minimum face filtering, per-photo deduplication, and a 0.46 Euclidean distance gate with 0.04 ambiguity margin.",
+      },
+      {
+        label: "Voice Authentication Pipeline",
+        detail:
+          "Librosa 16kHz resampling with silence splitting and short-clip guards, feeding a CPU-optimized Resemblyzer encoder (~0.07s load time) matched via 0.65 cosine similarity.",
+      },
+      {
+        label: "Supabase JSONB & CI/CD",
+        detail:
+          "PostgreSQL JSONB embedding storage with bcrypt-hashed auth, containerized in Docker (python:3.11-slim), plus GitHub Actions syntax CI and 3-day Supabase keep-alive cron.",
+      },
+    ],
+    outcomes: [
+      "Verified 0 false positives across 86 non-enrolled crowd faces in classroom testing.",
+      "Deployed live on Streamlit Community Cloud with automated Docker packaging and GitHub Actions CI/cron.",
+    ],
+    repoLinks: [
+      {
+        label: "Live Demo",
+        url: "https://bioattend-live.streamlit.app/",
+        kind: "live",
+      },
+      {
+        label: "GitHub",
+        url: "https://github.com/devnickverma/BioAttend",
+        kind: "github",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/projects/bioAttend/01-home-screen.png",
+        title: "Home Screen",
+        caption: "BioAttend entry screen and role selection",
+      },
+      {
+        src: "/projects/bioAttend/02-teacher-login.png",
+        title: "Teacher Login",
+        caption: "Authenticated Teacher portal sign-in",
+      },
+      {
+        src: "/projects/bioAttend/03-student-dashboard.png",
+        title: "Student Dashboard",
+        caption: "Student attendance overview and enrolled subjects",
+      },
+      {
+        src: "/projects/bioAttend/04-student-enroll-dialog.png",
+        title: "Student Subject Enrollment",
+        caption: "Join-code auto-enrollment dialog for students",
+      },
+      {
+        src: "/projects/bioAttend/05-teacher-manage-subjects.png",
+        title: "Manage Subjects",
+        caption: "Teacher subject management and student roster view",
+      },
+      {
+        src: "/projects/bioAttend/06-teacher-create-subject.png",
+        title: "Create New Subject",
+        caption: "Subject creation with unique join codes and sections",
+      },
+      {
+        src: "/projects/bioAttend/07-ai-attendance-report.png",
+        title: "AI Face Attendance Report (Confidence %)",
+        caption: "Hard-gated dlib recognition report with calibrated Confidence %",
+      },
+      {
+        src: "/projects/bioAttend/08-teacher-attendance-records.png",
+        title: "Attendance Records",
+        caption: "Real-time attendance logs and classroom analytics",
+      },
+    ],
+  },
   {
     slug: "narrateit",
     title: "NarrateIt",
@@ -78,8 +188,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
     repoLinks: [
       {
-        label: "GitHub Repo",
-        url: "https://github.com/devnickverma/Narrate_It",
+        label: "GitHub",
+        url: "https://github.com/devnickverma/NarrateIt",
+        kind: "github",
       },
     ],
   },
@@ -127,12 +238,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
     repoLinks: [
       {
-        label: "User App",
-        url: "https://github.com/devnickverma/NagarMitram_UserApp",
-      },
-      {
-        label: "Dashboard",
-        url: "https://github.com/devnickverma/NagarMitram__Dashboard",
+        label: "GitHub",
+        url: "https://github.com/devnickverma/NagarMitram",
+        kind: "github",
       },
     ],
     screenshots: [
@@ -195,8 +303,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
     repoLinks: [
       {
-        label: "GitHub Repo",
+        label: "GitHub",
         url: "https://github.com/devnickverma/House-Price-Prediction",
+        kind: "github",
       },
     ],
     screenshots: [
@@ -221,66 +330,5 @@ export const PROJECTS: ProjectItem[] = [
         caption: "Distribution of target property prices across the dataset",
       },
     ],
-  },
-  {
-    slug: "bioattend",
-    title: "BioAttend",
-    category: "AI-Powered Multi-Biometric Attendance System",
-    role: "Full-Stack & Applied AI Engineer",
-    summary:
-      "An AI-powered attendance management system combining facial recognition (dlib + SVM) and speaker voice recognition (Resemblyzer + Librosa) with a Streamlit portal, Flask landing page, and Supabase backend.",
-    overview:
-      "Built an intelligent attendance management platform that automates classroom attendance tracking using dual biometric verification (face and voice recognition). Architected as two modular services: a Streamlit web portal for teachers and students, and a Flask-based informational landing page configured for serverless deployment.",
-    stack: [
-      "Python",
-      "Streamlit",
-      "Flask",
-      "Supabase",
-      "dlib",
-      "face_recognition",
-      "Scikit-learn (SVM)",
-      "Resemblyzer",
-      "Librosa",
-      "bcrypt",
-    ],
-    highlights: [
-      "Face Recognition Pipeline: Implemented frontal face detection and 128-dimensional facial embedding generation via dlib and face_recognition, paired with a Scikit-learn SVM classifier trained on student embeddings for automated identification.",
-      "Voice Recognition Pipeline: Built an alternative speaker-identification pipeline using Librosa (16kHz audio preprocessing) and Resemblyzer voice embeddings matched via distance metrics with a configurable threshold (0.65).",
-      "Role-Based Teacher & Student Portals: Built subject creation with unique codes/sections, join-code auto-enrollment, photo training management, multi-biometric attendance marking, and real-time attendance analytics.",
-      "Database & Security: Designed normalized Supabase PostgreSQL tables (teachers, students, subjects, attendance_logs, student_subject_enrollment) storing biometric embedding vectors alongside bcrypt-hashed authentication and role-based access control.",
-    ],
-    architecture: [
-      {
-        label: "Dual-Service Web Layer",
-        detail:
-          "Modular Streamlit application serving interactive teacher/student portals paired with a Flask informational landing page configured for serverless deployment.",
-      },
-      {
-        label: "Facial Recognition Pipeline",
-        detail:
-          "Frontal face detection and 128-d embedding extraction via dlib and face_recognition, classified using a Scikit-learn SVM trained on enrolled student embeddings.",
-      },
-      {
-        label: "Speaker Voice Recognition",
-        detail:
-          "16kHz audio preprocessing in Librosa combined with Resemblyzer speaker embeddings matched against enrolled voiceprints using a configurable 0.65 distance threshold.",
-      },
-      {
-        label: "Supabase PostgreSQL & Auth",
-        detail:
-          "Normalized tables (teachers, students, subjects, attendance_logs, student_subject_enrollment) storing biometric vectors alongside bcrypt-hashed credentials and role-based access control.",
-      },
-    ],
-    outcomes: [
-      "Automated multi-biometric classroom attendance verification across both facial and voice modalities.",
-      "Streamlined onboarding with join-code auto-enrollment, subject management, and real-time attendance analytics.",
-    ],
-    repoLinks: [
-      {
-        label: "GitHub Repo",
-        url: "https://github.com/devnickverma/BioAttend",
-      },
-    ],
-    screenshots: [],
   },
 ];

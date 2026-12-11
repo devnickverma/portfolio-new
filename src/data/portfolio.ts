@@ -15,7 +15,7 @@ export const PORTFOLIO_PROFILE = {
   name: "Nikhil Verma",
   headline: "Computer Science Engineer — Python Backend, Full-Stack & Applied AI",
   location: "Indore, MP, India",
-  bio: "Computer Science graduate with hands-on experience in Python backend and full-stack development using REST APIs, relational databases, and applied AI. Experienced with asynchronous processing, OAuth authentication, document-to-video generation, and machine learning.",
+  bio: "Computer Science graduate with hands-on experience in Python backend and full-stack development using REST APIs, relational databases, and applied AI. Experienced in asynchronous job queues, OAuth authentication, multimodal media processing, and cross-border remote collaboration.",
   email: "devnickverma@gmail.com",
   gmailComposeUrl:
     "https://mail.google.com/mail/?view=cm&fs=1&to=devnickverma@gmail.com&su=Software%20Engineering%20Opportunity",
@@ -25,16 +25,16 @@ export const PORTFOLIO_PROFILE = {
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Programming",
-    items: ["Python", "JavaScript", "SQL"],
+    title: "Programming Languages",
+    items: ["Python", "JavaScript", "TypeScript", "SQL"],
   },
   {
     title: "Backend & APIs",
-    items: ["Flask", "FastAPI", "Node.js", "Express.js", "REST APIs"],
+    items: ["Flask", "Node.js", "Express.js", "REST APIs", "Streamlit"],
   },
   {
-    title: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "HTML", "CSS", "Bootstrap"],
+    title: "Frontend & Mobile",
+    items: ["React.js", "Next.js", "React Native", "HTML", "CSS", "Bootstrap"],
   },
   {
     title: "Data & ML",
@@ -50,12 +50,30 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
-    title: "AI & Media",
-    items: ["Gemini API", "Deepgram API", "OpenCV", "MediaPipe", "FFmpeg"],
+    title: "AI, Media & Automation",
+    items: [
+      "Gemini API",
+      "Deepgram API",
+      "OpenCV",
+      "MediaPipe",
+      "dlib",
+      "FFmpeg",
+      "n8n",
+    ],
   },
   {
-    title: "Developer Tools",
-    items: ["Git", "GitHub", "Postman", "VS Code", "Linux"],
+    title: "DevOps & Tools",
+    items: [
+      "Docker",
+      "GitHub Actions",
+      "Streamlit Cloud",
+      "Git",
+      "GitHub",
+      "Linux",
+      "Postman",
+      "Cursor",
+      "Claude Code",
+    ],
   },
 ];
 
@@ -64,11 +82,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "Software Developer Intern",
     company: "Indew Technology Pvt. Ltd.",
     period: "Jul 2025 – Aug 2025",
-    location: "Indore, MP",
+    location: "Indore, India",
     highlights: [
-      "Developed modular Python backend components and REST APIs supporting core application features and internal data workflows.",
-      "Implemented backend validation and integration testing to improve schema compliance, data fidelity, and service reliability.",
-      "Utilized Git/GitHub branch workflows, code reviews, merge-conflict resolution, and version-controlled delivery across engineering tasks.",
+      "Built and refined responsive UI components, including navigation systems and styling, using HTML, CSS, JavaScript, and React based on design research.",
+      "Assisted in developing a Python authentication module and executed functional testing to verify reliability.",
+      "Collaborated with senior developers through design reviews, code sharing, and Git/GitHub workflows to iterate on assigned features.",
     ],
   },
   {
@@ -77,8 +95,8 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Jun 2024",
     location: "Remote",
     highlights: [
-      "Developed responsive web interfaces and modular components, connecting client-side forms with backend endpoints.",
-      "Implemented interactive UI features with HTML, CSS, JavaScript, and Bootstrap while integrating RESTful data flows.",
+      "Developed responsive frontend components and styling using HTML, CSS, and JavaScript to support clean, user-friendly layouts.",
+      "Assisted developers with backend testing to verify core functionality and identify integration issues early.",
     ],
   },
 ];

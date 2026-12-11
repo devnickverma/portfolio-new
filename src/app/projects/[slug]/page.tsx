@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Github, Layers } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ExternalLink, Github, Layers } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ProjectGallery } from "@/components/ProjectGallery";
 
@@ -75,18 +75,29 @@ export default async function ProjectDetailPage({
           </div>
 
           <div className="mt-7 flex flex-wrap gap-2.5 border-t border-[#E2E8F0] pt-6 dark:border-neutral-800">
-            {project.repoLinks.map((repo) => (
-              <a
-                key={repo.url}
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] sm:px-5"
-              >
-                <Github className="h-4 w-4" />
-                <span>{repo.label}</span>
-              </a>
-            ))}
+            {project.repoLinks.map((repo) => {
+              const isLive = repo.kind === "live";
+              return (
+                <a
+                  key={repo.url}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    isLive || project.repoLinks.length === 1
+                      ? "inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] sm:px-5"
+                      : "inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB] dark:border-neutral-700 dark:bg-[#111111] dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:text-white sm:px-5"
+                  }
+                >
+                  {isLive ? (
+                    <ExternalLink className="h-4 w-4" />
+                  ) : (
+                    <Github className="h-4 w-4" />
+                  )}
+                  <span>{repo.label}</span>
+                </a>
+              );
+            })}
           </div>
         </section>
 
